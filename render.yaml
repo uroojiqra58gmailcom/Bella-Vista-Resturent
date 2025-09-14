@@ -1,0 +1,41 @@
+services:
+  # Backend Service
+  - type: web
+    name: bella-vista-backend
+    env: node
+    plan: free
+    buildCommand: cd backend && npm install
+    startCommand: cd backend && npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 10000
+      - key: MONGODB_URI
+        fromDatabase:
+          name: bella-vista-db
+          property: connectionString
+      - key: JWT_SECRET
+        generateValue: true
+      - key: FRONTEND_URL
+        fromService:
+          type: web
+          name: bella-vista-frontend
+          property: host
+
+  # Frontend Service
+  - type: web
+    name: bella-vista-frontend
+    env: static
+    buildCommand: npm install && npm run build
+    staticPublishPath: ./build
+    envVars:
+      - key: REACT_APP_API_URL
+        fromService:
+          type: web
+          name: bella-vista-backend
+          property: host
+
+databases:
+  - name: bella-vista-db
+    plan: free

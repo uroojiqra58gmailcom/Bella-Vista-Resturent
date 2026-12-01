@@ -1,120 +1,86 @@
-import React, { useEffect, useRef } from 'react';
-import { motion, useScroll, useTransform, useSpring } from 'framer-motion';
+import React from 'react';
+import { motion } from 'framer-motion';
 import { ChevronDown } from 'lucide-react';
 
 const Hero: React.FC = () => {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: containerRef,
-    offset: ["start start", "end start"]
-  });
-
-  const y = useTransform(scrollYProgress, [0, 1], ["0%", "50%"]);
-  const opacity = useTransform(scrollYProgress, [0, 0.5], [1, 0]);
-  const scale = useTransform(scrollYProgress, [0, 0.5], [1, 1.1]);
-
-  const springY = useSpring(y, { stiffness: 100, damping: 30 });
-
-  useEffect(() => {
-    const handleMouseMove = (e: MouseEvent) => {
-      const cards = document.querySelectorAll('.floating-card');
-      cards.forEach((card) => {
-        const rect = card.getBoundingClientRect();
-        const x = e.clientX - rect.left;
-        const y = e.clientY - rect.top;
-        const centerX = rect.width / 2;
-        const centerY = rect.height / 2;
-        const rotateX = (y - centerY) / 10;
-        const rotateY = (centerX - x) / 10;
-
-        (card as HTMLElement).style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateZ(10px)`;
-      });
-    };
-
-    document.addEventListener('mousemove', handleMouseMove);
-    return () => document.removeEventListener('mousemove', handleMouseMove);
-  }, []);
-
-
   return (
-    <section id="home" className="relative min-h-screen flex items-center justify-center overflow-hidden">
-      {/* Background with Parallax */}
-      <motion.div
+    <section
+      id="home"
+      className="relative min-h-screen flex items-center justify-center overflow-hidden"
+      style={{ width: '100vw', maxWidth: '100%' }}
+    >
+      {/* Background — responsive image based on screen */}
+      <div
         className="absolute inset-0"
-        style={{ y: springY, scale }}
+        style={{
+          backgroundImage: `url("https://images.unsplash.com/photo-1555939594-58d7cb561ad1?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=60")`,
+          backgroundSize: 'cover',
+          backgroundPosition: 'center',
+          backgroundRepeat: 'no-repeat',
+          width: '100%',
+          height: '100%',
+        }}
       >
-        <div 
-          className="absolute inset-0 bg-cover bg-center bg-no-repeat"
-          style={{
-            backgroundImage: `url("https://images.unsplash.com/photo-1555939594-58d7cb561ad1?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80")`
-          }}
-        ></div>
-        <div className="absolute inset-0 bg-black/60"></div>
-      </motion.div>
+        {/* Higher resolution for larger screens via CSS */}
+        <style>{`
+          @media (min-width: 768px) {
+            #hero-bg {
+              background-image: url("https://images.unsplash.com/photo-1555939594-58d7cb561ad1?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=70") !important;
+            }
+          }
+        `}</style>
+      </div>
+      {/* Dark overlay */}
+      <div className="absolute inset-0 bg-black/60" />
 
-      {/* Floating Elements */}
-      <div className="absolute inset-0 overflow-hidden">
+      {/* Floating dots */}
+      <div className="absolute inset-0 overflow-hidden pointer-events-none">
         {[...Array(6)].map((_, i) => (
           <motion.div
             key={i}
             className="absolute w-2 h-2 bg-primary-400 rounded-full opacity-60"
-            style={{
-              left: `${Math.random() * 100}%`,
-              top: `${Math.random() * 100}%`,
-            }}
-            animate={{
-              y: [0, -30, 0],
-              opacity: [0.6, 1, 0.6],
-            }}
-            transition={{
-              duration: 3 + Math.random() * 2,
-              repeat: Infinity,
-              delay: Math.random() * 2,
-            }}
+            style={{ left: `${15 + i * 14}%`, top: `${20 + (i % 3) * 25}%` }}
+            animate={{ y: [0, -30, 0], opacity: [0.6, 1, 0.6] }}
+            transition={{ duration: 3 + i * 0.4, repeat: Infinity, delay: i * 0.3 }}
           />
         ))}
       </div>
 
       {/* Main Content */}
-      <div ref={containerRef} className="relative z-10 container mx-auto px-4 text-center">
+      <div className="relative z-10 w-full px-4 sm:px-6 text-center">
         <motion.div
-          style={{ opacity }}
           initial={{ opacity: 0, y: 50 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1, delay: 0.2 }}
         >
-          {/* Main Heading */}
           <motion.h1
-            className="text-5xl md:text-7xl lg:text-8xl font-serif font-bold text-white mb-6"
+            className="text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-serif font-bold text-white mb-4 md:mb-6"
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.4 }}
           >
             <span className="block">Bella</span>
-            <span className="block text-gradient bg-gradient-to-r from-primary-400 to-primary-300">
-              Vista
-            </span>
+            <span className="block text-gradient">Vista</span>
           </motion.h1>
 
           <motion.p
-            className="text-xl md:text-2xl text-gray-300 mb-8 max-w-3xl mx-auto leading-relaxed"
+            className="text-base sm:text-lg md:text-xl lg:text-2xl text-gray-200 mb-6 md:mb-8 max-w-xs sm:max-w-xl md:max-w-3xl mx-auto leading-relaxed"
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.6 }}
           >
-            Experience the finest culinary journey with authentic flavors, 
+            Experience the finest culinary journey with authentic flavors,
             elegant ambiance, and exceptional service that creates unforgettable memories.
           </motion.p>
 
-          {/* CTA Buttons */}
           <motion.div
-            className="flex flex-col sm:flex-row gap-4 justify-center mb-16"
+            className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center mb-12 md:mb-16 px-4"
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.8 }}
           >
             <motion.button
-              className="bg-primary-600 text-white px-8 py-4 rounded-full font-medium text-lg hover:bg-primary-700 transition-all duration-300 hover-lift hover-glow"
+              className="bg-primary-600 text-white px-6 sm:px-8 py-3 sm:py-4 rounded-full font-medium text-base sm:text-lg hover:bg-primary-700 transition-all duration-300 w-full sm:w-auto"
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
               onClick={() => document.getElementById('reservations')?.scrollIntoView({ behavior: 'smooth' })}
@@ -122,7 +88,7 @@ const Hero: React.FC = () => {
               Reserve Your Table
             </motion.button>
             <motion.button
-              className="glass text-white px-8 py-4 rounded-full font-medium text-lg hover:bg-white/20 transition-all duration-300 border border-white/30"
+              className="glass text-white px-6 sm:px-8 py-3 sm:py-4 rounded-full font-medium text-base sm:text-lg hover:bg-white/20 transition-all duration-300 border border-white/30 w-full sm:w-auto"
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
               onClick={() => document.getElementById('menu')?.scrollIntoView({ behavior: 'smooth' })}
@@ -130,13 +96,12 @@ const Hero: React.FC = () => {
               View Our Menu
             </motion.button>
           </motion.div>
-
         </motion.div>
       </div>
 
       {/* Scroll Indicator */}
       <motion.div
-        className="absolute bottom-8 left-1/2 transform -translate-x-1/2"
+        className="absolute bottom-6 md:bottom-8 w-full flex justify-center"
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.8, delay: 1.5 }}
@@ -147,8 +112,8 @@ const Hero: React.FC = () => {
           animate={{ y: [0, 10, 0] }}
           transition={{ duration: 2, repeat: Infinity }}
         >
-          <span className="text-sm mb-2">Scroll to explore</span>
-          <ChevronDown className="w-6 h-6" />
+          <span className="text-xs sm:text-sm mb-1 sm:mb-2">Scroll to explore</span>
+          <ChevronDown className="w-5 h-5 sm:w-6 sm:h-6" />
         </motion.div>
       </motion.div>
     </section>

@@ -10,8 +10,22 @@
   box-sizing: border-box;
 }
 
+#root {
+  overflow-x: hidden;
+  width: 100%;
+  position: relative;
+}
+
 html {
   scroll-behavior: smooth;
+  overflow-x: hidden;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+html::-webkit-scrollbar {
+  width: 0 !important;
+  display: none !important;
 }
 
 body {
@@ -20,25 +34,27 @@ body {
   color: #1e293b;
   overflow-x: hidden;
   background-color: #ffffff;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
 }
 
-/* Custom scrollbar */
-::-webkit-scrollbar {
-  width: 8px;
+body::-webkit-scrollbar {
+  width: 0 !important;
+  display: none !important;
 }
 
-::-webkit-scrollbar-track {
-  background: #f1f5f9;
+*::-webkit-scrollbar {
+  width: 0 !important;
+  height: 0 !important;
+  display: none !important;
 }
 
-::-webkit-scrollbar-thumb {
-  background: #d97706;
-  border-radius: 4px;
+* {
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
 }
 
-::-webkit-scrollbar-thumb:hover {
-  background: #b45309;
-}
+/* Scrollbar hidden — no extra space on mobile */
 
 /* Glassmorphism utility classes */
 .glass {
@@ -110,6 +126,19 @@ input:-webkit-autofill:active {
   -webkit-text-fill-color: #000000 !important;
   color: #000000 !important;
   font-weight: 900 !important;
+}
+
+/* Footer newsletter input — white text on dark background */
+footer input[type="email"] {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  font-weight: 400 !important;
+}
+
+footer input[type="email"]::placeholder {
+  color: #d1d5db !important;
+  -webkit-text-fill-color: #d1d5db !important;
+  opacity: 1 !important;
 }
 
 /* Make buttons bold */

@@ -100,10 +100,14 @@ const Cart: React.FC<CartProps> = ({ isOpen, onClose }) => {
                         src={item.image}
                         alt={item.name}
                         className="w-16 h-16 object-cover rounded-lg"
+                        loading="lazy"
+                        decoding="async"
+                        width="64"
+                        height="64"
                       />
                       <div className="flex-1">
                         <h4 className="font-semibold text-gray-900 dark:text-white">{item.name}</h4>
-                        <p className="text-primary-600 font-medium">${item.price}</p>
+                        <p className="text-primary-600 font-medium">Rs. {item.price.toLocaleString()}</p>
                         {item.specialInstructions && (
                           <p className="text-sm text-gray-500 italic">"{item.specialInstructions}"</p>
                         )}
@@ -175,7 +179,7 @@ const Cart: React.FC<CartProps> = ({ isOpen, onClose }) => {
                   </div>
                   <div className="text-right">
                     <p className="text-sm text-gray-500">Total ({totalItems} items)</p>
-                    <p className="text-2xl font-bold text-primary-600">${totalPrice.toFixed(2)}</p>
+                    <p className="text-2xl font-bold text-primary-600">Rs. {totalPrice.toLocaleString()}</p>
                   </div>
                 </div>
 
@@ -188,7 +192,7 @@ const Cart: React.FC<CartProps> = ({ isOpen, onClose }) => {
                   whileTap={{ scale: 0.98 }}
                 >
                   <CreditCard className="w-5 h-5" />
-                  <span>Proceed to Payment - ${totalPrice.toFixed(2)}</span>
+                  <span>Proceed to Payment - Rs. {totalPrice.toLocaleString()}</span>
                 </motion.button>
               </div>
             )}

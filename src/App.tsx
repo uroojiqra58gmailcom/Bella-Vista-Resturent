@@ -16,9 +16,9 @@ function App() {
   return (
     <AuthProvider>
       <CartProvider>
-        <div className="App">
+        <div className="App overflow-x-hidden w-full">
           <Header />
-          <main>
+          <main className="overflow-x-hidden">
             <Hero />
             <About />
             <Menu />

@@ -19,14 +19,14 @@ const UserProfile: React.FC<UserProfileProps> = ({ isOpen, onClose }) => {
       id: 'ORD-001',
       date: '2024-01-15',
       items: ['Truffle Arancini', 'Lobster Risotto', 'Tiramisu'],
-      total: 75.00,
+      total: 7500,
       status: 'delivered'
     },
     {
       id: 'ORD-002',
       date: '2024-01-10',
       items: ['Wagyu Beef Carpaccio', 'Wild Mushroom Pasta'],
-      total: 60.00,
+      total: 6000,
       status: 'delivered'
     }
   ];
@@ -183,7 +183,7 @@ const UserProfile: React.FC<UserProfileProps> = ({ isOpen, onClose }) => {
                           <p className="text-gray-600 dark:text-gray-400 mb-2">
                             Items: {order.items.join(', ')}
                           </p>
-                          <p className="font-semibold text-primary-600">Total: ${order.total}</p>
+                          <p className="font-semibold text-primary-600">Total: Rs. {order.total.toLocaleString()}</p>
                         </div>
                       ))}
                     </div>

@@ -66,9 +66,9 @@ Phone: ${order.customerInfo.phone}
 Delivery Address: ${order.deliveryAddress}
 
 Items:
-${order.items.map(item => `${item.name} x${item.quantity} - $${(item.price * item.quantity).toFixed(2)}`).join('\n')}
+${order.items.map(item => `${item.name} x${item.quantity} - Rs. ${(item.price * item.quantity).toLocaleString()}`).join('\n')}
 
-Subtotal: $${order.total.toFixed(2)}
+Total: Rs. ${order.total.toLocaleString()}
 Payment Method: ${order.paymentMethod}
 Estimated Delivery: ${order.estimatedTime}
 
@@ -90,7 +90,7 @@ Thank you for choosing Bella Vista!
   const handleShareOrder = () => {
     if (!order) return;
     
-    const shareText = `I just ordered from Bella Vista! Order #${order.id} - ${order.items.length} items for $${order.total.toFixed(2)}. Can't wait to try it! 🍽️`;
+    const shareText = `I just ordered from Bella Vista! Order #${order.id} - ${order.items.length} items for Rs. ${order.total.toLocaleString()}. Can't wait to try it!`;
     
     if (navigator.share) {
       navigator.share({
@@ -210,7 +210,7 @@ Thank you for choosing Bella Vista!
                           <p className="text-sm text-gray-600 dark:text-gray-400">Qty: {item.quantity}</p>
                         </div>
                         <span className="font-bold text-gray-900 dark:text-white">
-                          ${(item.price * item.quantity).toFixed(2)}
+                          Rs. {(item.price * item.quantity).toLocaleString()}
                         </span>
                       </div>
                     ))}
@@ -218,7 +218,7 @@ Thank you for choosing Bella Vista!
                   <div className="border-t pt-3 mt-3">
                     <div className="flex justify-between items-center">
                       <span className="font-bold text-lg text-gray-900 dark:text-white">Total:</span>
-                      <span className="text-xl font-bold text-primary-600">${order.total.toFixed(2)}</span>
+                      <span className="text-xl font-bold text-primary-600">Rs. {order.total.toLocaleString()}</span>
                     </div>
                   </div>
                 </div>

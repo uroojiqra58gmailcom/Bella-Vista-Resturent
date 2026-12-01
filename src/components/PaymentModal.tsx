@@ -192,14 +192,14 @@ const PaymentModal: React.FC<PaymentModalProps> = ({ isOpen, onClose, onSuccess,
                         {item.name} x{item.quantity}
                       </span>
                       <span className="font-black text-black ">
-                        ${(item.price * item.quantity).toFixed(2)}
+                        Rs. {(item.price * item.quantity).toLocaleString()}
                       </span>
                     </div>
                   ))}
                   <div className="border-t pt-2 mt-2">
                     <div className="flex justify-between font-bold text-lg">
                       <span className="text-gray-900 ">Total:</span>
-                      <span className="text-primary-600">${totalPrice.toFixed(2)}</span>
+                      <span className="text-primary-600">Rs. {totalPrice.toLocaleString()}</span>
                     </div>
                   </div>
                 </div>
@@ -234,7 +234,7 @@ const PaymentModal: React.FC<PaymentModalProps> = ({ isOpen, onClose, onSuccess,
                           <p className="text-sm text-gray-600 dark:text-gray-400">{method.description}</p>
                           {method.processingFee > 0 && (
                             <p className="text-xs text-orange-600 font-semibold">
-                              +${method.processingFee.toFixed(2)} processing fee
+                              +Rs. {method.processingFee.toLocaleString()} processing fee
                             </p>
                           )}
                         </div>
@@ -338,12 +338,12 @@ const PaymentModal: React.FC<PaymentModalProps> = ({ isOpen, onClose, onSuccess,
                   <div className="flex justify-between items-center">
                     <span className="font-black text-black ">Final Total:</span>
                     <span className="text-2xl font-bold text-primary-600">
-                      ${finalTotal.toFixed(2)}
+                      Rs. {finalTotal.toLocaleString()}
                     </span>
                   </div>
                   {selectedMethod.processingFee > 0 && (
                     <p className="text-sm text-gray-600 dark:text-gray-400 mt-1">
-                      Includes ${selectedMethod.processingFee.toFixed(2)} processing fee
+                      Includes Rs. {selectedMethod.processingFee.toLocaleString()} processing fee
                     </p>
                   )}
                 </div>
@@ -365,7 +365,7 @@ const PaymentModal: React.FC<PaymentModalProps> = ({ isOpen, onClose, onSuccess,
                 ) : (
                   <>
                     <Lock className="w-5 h-5" />
-                    <span>Pay ${finalTotal.toFixed(2)}</span>
+                    <span>Pay Rs. {finalTotal.toLocaleString()}</span>
                   </>
                 )}
               </motion.button>
